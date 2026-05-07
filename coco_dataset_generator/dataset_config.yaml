@@ -1,0 +1,112 @@
+dataset:
+  root: /media/robot/date/datasets/RF_DETR/NEW_CLIP/train
+  # image_dir:
+  #   - /media/robot/date/datasets/RF_DETR/NEW_CLIP/clip0002
+  #   - /media/robot/date/datasets/RF_DETR/NEW_CLIP/clip0003
+  #   - /media/robot/date/datasets/RF_DETR/NEW_CLIP/clip0004
+  #   - /media/robot/date/datasets/RF_DETR/NEW_CLIP/clip0005
+  image_dir: /media/robot/date/datasets/RF_DETR/test/
+  raw_image_dirname: raw_image
+  annotation_filename: _annotations.coco.json
+  metadata_filename: _metadata.json
+  vis_dirname: vis
+
+model:
+  ckpt_path: /home/robot/Code/SAM3/model/sam3.pt
+  resolution: 1008
+  confidence_threshold: 0.5
+
+generator:
+  duplicate_iou_threshold: 0.9
+  duplicate_iou_threshold_ground_road: 0.3
+  # 动态类别统一面积阈值（当下方按类别阈值未配置时生效）
+  min_dynamic_instance_area: 1600 # 40 x 40
+  # 动态类别分别配置面积阈值（优先级更高）
+  dynamic_min_instance_area_by_category:
+    car: 1600
+    truck: 1600
+    bus: 1600
+    pedestrian: 800 # 40 x 20
+    rider: 800
+  dynamic_category_names:
+    - car
+    - truck
+    - bus
+    - pedestrian
+    - rider
+  categories:
+    - name: car
+      category_id: 1
+      supercategory: vehicle
+      confidence_threshold: 0.5
+      prompts:
+        - car
+    - name: truck
+      category_id: 2
+      supercategory: vehicle
+      confidence_threshold: 0.5
+      prompts:
+        - truck
+    - name: bus
+      category_id: 3
+      supercategory: vehicle
+      confidence_threshold: 0.5
+      prompts:
+        - bus
+    - name: pedestrian
+      category_id: 4
+      supercategory: people
+      confidence_threshold: 0.5
+      prompts:
+        - pedestrian
+    - name: rider
+      category_id: 5
+      supercategory: people
+      confidence_threshold: 0.5
+      prompts:
+        - rider
+    - name: road
+      category_id: 6
+      supercategory: drivable
+      confidence_threshold: 0.4
+      prompts:
+        - motorway
+        # - sidewalk
+        # - floor
+        # - path
+        # - road paved with oval stones
+        # - curb
+    - name: ground
+      category_id: 7
+      supercategory: terrain
+      confidence_threshold: 0.35
+      prompts:
+        # - ground
+        - grass
+        - dirt
+          # - nothing
+    - name: stair
+      category_id: 8
+      supercategory: structure
+      confidence_threshold: 0.45
+      prompts:
+        - stair
+
+visualization:
+  alpha: 0.45
+  draw_legend: true
+  dynamic_instance_coloring_enabled: false
+  category_color_map:
+    car: [255, 99, 71]
+    truck: [65, 105, 225]
+    bus: [0, 100, 0]
+    pedestrian: [255, 20, 147]
+    rider: [0, 255, 127]
+    road: [0, 206, 209]
+    ground: [255, 215, 0]
+    stair: [255, 69, 0]
+  legend:
+    width: 260
+    font_size: 18
+    block_size: 22
+    background_color: [30, 30, 30]
